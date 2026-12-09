@@ -1,11 +1,11 @@
 {
-    "Source": "https://offsets.imtheo.lol",
+    "Source": "https://zocey.github.io/x",
     "Roblox Version": "version-70bb79661b974de9",
     "Dumper Version": "2.2.4",
     "Dumped With": "RbxDumperV2",
     "Dumped At": "20:33 09/12/2026",
-    "Source Code": "https://git.imtheo.lol/theo/RbxDumperV2",
-    "Discord": "https://offsets.imtheo.lol/discord",
+    "Source Code": "https://github.com/Zocey/x",
+    "Discord": "https://zocey.github.io/x/discord",
     "Types": {
         "TaskScheduler": {
             "Pointer": "unsigned __int64",
