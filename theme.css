@@ -1,0 +1,139 @@
+/* Seasonal theme.
+
+   Everything seasonal hangs off html[data-theme="xmas"], which theme.js turns
+   on from the snowflake button, the t key, localStorage or ?theme=xmas.
+   Delete this file and theme.js and the site is exactly what it was before:
+   no colours left behind, no markup to unpick. */
+
+html[data-theme="xmas"] {
+  --red: #e6b45c;
+  --red-soft: #f0cd8d;
+  --red-deep: #46301a;
+  /* the dump pages call their accent by its own name */
+  --accent: #e6b45c;
+  /* the dump pages' button hover would otherwise stay red under a gold accent */
+  --red-line: rgba(230, 180, 92, .45);
+  --red-wash: linear-gradient(110deg, rgba(230, 180, 92, .16), rgba(230, 180, 92, .03));
+}
+
+/* the switch: one glyph in the corner, the same weight as the page's own
+   controls, so it reads as part of the page rather than a settings chip */
+.season {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(12, 12, 14, .55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s var(--ease, ease), border-color .2s var(--ease, ease), background .2s var(--ease, ease);
+}
+
+.season img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  /* at rest it is a quiet grey mark; turning it on gives the picture back its
+     own colours, which are the only cold ones on the page */
+  filter: grayscale(1) brightness(1.7);
+  opacity: .55;
+  transition: opacity .2s var(--ease, ease), filter .2s var(--ease, ease);
+}
+
+.season:hover img { opacity: .85; }
+
+.season[aria-pressed="true"] img {
+  filter: none;
+  opacity: 1;
+}
+
+.season:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, .26);
+}
+
+.season:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .5);
+  outline-offset: 3px;
+  color: var(--ink);
+}
+
+.season[aria-pressed="true"] {
+  color: var(--red);
+  border-color: rgba(230, 180, 92, .5);
+  background: rgba(24, 20, 12, .6);
+}
+
+/* The tree stands in the middle of the page, behind everything. It is a text
+   drawing in several colours, so it is one pre a colour stacked on the same
+   grid: the box is given its size in its own characters and line heights,
+   because every layer has to land on the same cell. */
+.xmas-tree {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  width: 127ch;
+  height: 102em;
+  /* a monospace stack of its own, and not --mono alone: the home page has no
+     mono declared, and the display face sheared the character grid */
+  font-family: var(--mono, ui-monospace), SFMono-Regular, Menlo, Consolas, monospace;
+  /* 100 lines and 127 characters, so it is sized against both edges: whichever
+     runs out first sets the size, and the star is never cut off */
+  font-size: clamp(2px, min(.62vh, .82vw), 7px);
+  line-height: 1.02;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s var(--ease, ease);
+}
+
+html[data-theme="xmas"] .xmas-tree { opacity: .5; }
+
+.xmas-tree__art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+}
+
+
+/* the hat sits on the mascot's head. theme.js gives it a left, top and width
+   from the mascot's box, so it stays put while the cat is dragged around */
+.mascot__hat {
+  position: fixed;
+  z-index: 21;
+  width: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(var(--hat-tilt, -12deg));
+  transform-origin: 50% 90%;
+  transition: opacity .35s var(--ease, ease);
+}
+
+html[data-theme="xmas"] .mascot__hat { opacity: 1; }
+
+.mascot__hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season,
+  .xmas-tree,
+  .mascot__hat { transition: none; }
+}

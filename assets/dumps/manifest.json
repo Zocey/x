@@ -1,0 +1,54 @@
+{
+  "live": {
+    "version": "version-70bb79661b974de9",
+    "dumper": "2.2.4",
+    "dumped": "20:33 09/12/2026",
+    "path": "./",
+    "files": {
+      "offsets": "Offsets.json",
+      "offsets.hpp": "Offsets.hpp",
+      "offsets.cs": "Offsets.cs",
+      "offsets.txt": "Offsets.txt",
+      "fflags": "FFlags.json",
+      "fflags.hpp": "FFlags.hpp",
+      "fflags.cs": "FFlags.cs",
+      "fflags.txt": "FFlags.txt",
+      "types": "Types.json",
+      "struct": "Struct.hpp"
+    }
+  },
+  "builds": [
+    {
+      "version": "version-70bb79661b974de9",
+      "dumper": "2.2.4",
+      "dumped": "20:33 09/12/2026",
+      "path": "version-70bb79661b974de9/",
+      "files": {
+        "Offsets.json": "offsets.json",
+        "Offsets.hpp": "offsets.hpp",
+        "Offsets.cs": "offsets.cs",
+        "Offsets.txt": "offsets.txt",
+        "FFlags.json": "fflags.json",
+        "FFlags.hpp": "fflags.hpp",
+        "FFlags.cs": "fflags.cs",
+        "FFlags.txt": "fflags.txt",
+        "Types.json": "Types.json",
+        "Struct.hpp": "Struct.hpp"
+      },
+      "pages": {
+        "offsets.html": "offsets.html",
+        "offsets-json.html": "offsets-json.html",
+        "offsets-hpp.html": "offsets-hpp.html",
+        "offsets-cs.html": "offsets-cs.html",
+        "offsets-txt.html": "offsets-txt.html",
+        "fflags.html": "fflags.html",
+        "fflags-json.html": "fflags-json.html",
+        "fflags-hpp.html": "fflags-hpp.html",
+        "fflags-cs.html": "fflags-cs.html",
+        "fflags-txt.html": "fflags-txt.html",
+        "types.html": "types.html",
+        "struct.html": "struct.html"
+      }
+    }
+  ]
+}

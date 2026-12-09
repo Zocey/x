@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>auto update · zocey</title>
+  <meta name="description" content="How to make your external follow this site: one small manifest, the live version, and the offsets files." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="auto update · zocey" />
+  <meta property="og:description" content="How to make your external follow this site: one small manifest, the live version, and the offsets files." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="auto update · zocey" />
+  <link rel="icon" href="assets/favicon.png?v=1" type="image/png" />
+  <link rel="stylesheet" href="offsets.css?v=10" />
+  <link rel="stylesheet" href="theme.css?v=14" />
+</head>
+<body data-kind="index" data-title="auto">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="top">
+      <a class="back" href="index.html">← zocey</a>
+      <nav class="top__tools" aria-label="Tools">
+        <a href="dumps.html">dumps</a>
+        <a href="diff.html">diff</a>
+        <a href="versions.html">versions</a>
+        <a href="auto.html" aria-current="page">auto</a>
+      </nav>
+      <div class="top__right">
+        <nav class="top__links" aria-label="Dumps">
+          <a href="offsets.html">offsets</a>
+          <a href="fflags.html">fflags</a>
+          <a href="types.html">types</a>
+          <a href="struct.html">struct</a>
+        </nav>
+        <span class="top__meta" id="meta">auto update</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page hub">
+    <section class="head">
+      <h1>auto update</h1>
+      <p class="lede">Your external can follow this site instead of Roblox. I run the check here and publish the live build. You read one small manifest, compare the version, and download only when it changes.</p>
+      <p class="hub__stamp">
+        <span class="hub__stamp-key">checks</span>
+        <span class="hub__stamp-val">every 5 minutes</span>
+        <span class="hub__stamp-key">you read</span>
+        <span class="hub__stamp-val">one manifest</span>
+      </p>
+    </section>
+
+    <section class="hub__group" aria-labelledby="how">
+      <h2 class="hub__title" id="how">how it works</h2>
+      <p class="hub__note">This site checks the public Roblox version every five minutes. When a build is parked for that version, the site promotes it and the live files change. The small manifest at <code>assets/dumps/manifest.json</code> says which version is live. Your external reads that file and the rest is local.</p>
+    </section>
+
+    <section class="hub__group" aria-labelledby="check">
+      <h2 class="hub__title" id="check">the check</h2>
+      <ul class="hub__list">
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">01 read</span>
+            <span class="hub__what">GET <code>/assets/dumps/manifest.json</code> at <code>zocey.github.io</code>. It is small; read <code>live.version</code> and <code>live.files</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">02 compare</span>
+            <span class="hub__what">Keep the version next to your files. If it matches, stop and use the cache.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">03 download</span>
+            <span class="hub__what">On a change, GET <code>/offsets.json</code>. Save it and the new version. For the other files, use the names in <code>live.files</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">04 load</span>
+            <span class="hub__what">Parse <code>Offsets</code>. The numbers are decimal. If a request fails, keep the last good cache.</span>
+          </div>
+        </li>
+      </ul>
+      <p class="hub__sample"><span class="hub__sample-name">GET</span> <span class="hub__sample-hex">https://zocey.github.io/x/assets/dumps/manifest.json</span></p>
+    </section>
+
+    <section class="hub__group" aria-labelledby="files">
+      <h2 class="hub__title" id="files">the files</h2>
+      <p class="hub__note">The live root keeps the current build. These are the exact names; most externals need the offsets JSON.</p>
+      <ul class="hub__list">
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">offsets.json</span>
+            <span class="hub__what">Decimal offsets. This is what most externals load.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">offsets files</span>
+            <span class="hub__what"><code>offsets.hpp</code>, <code>Offsets.cs</code>, <code>Offsets.txt</code>: the same table in other forms.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">FFlags files</span>
+            <span class="hub__what"><code>FFlags.json</code>, <code>FFlags.hpp</code>, <code>FFlags.cs</code>, <code>FFlags.txt</code>: the flags.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">types + struct</span>
+            <span class="hub__what"><code>Types.json</code> and <code>Struct.hpp</code>: field types and the struct layout.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">version-&lt;id&gt;/</span>
+            <span class="hub__what">A frozen copy. It uses the lowercase names: <code>offsets.json</code>, <code>offsets.hpp</code>, <code>offsets.cs</code>, <code>offsets.txt</code>, <code>fflags.json</code>, <code>fflags.hpp</code>, <code>fflags.cs</code>, <code>fflags.txt</code>, <code>Types.json</code>, <code>Struct.hpp</code>.</span>
+          </div>
+        </li>
+      </ul>
+      <p class="hub__note">The live root is <code>https://zocey.github.io/x/&lt;file&gt;</code>. The version folder is <code>https://zocey.github.io/x/version-&lt;id&gt;/&lt;file&gt;</code>.</p>
+    </section>
+
+    <section class="hub__group" aria-labelledby="cpp">
+      <h2 class="hub__title" id="cpp">c++ (winhttp)</h2>
+      <p class="hub__note">A complete little client. It uses WinHTTP and <code>nlohmann/json</code>; the try/catch keeps the last good cache.</p>
+      <pre class="hub__code"><code>#include &lt;windows.h&gt;
+#include &lt;winhttp.h&gt;
+#include &lt;filesystem&gt;
+#include &lt;fstream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;string&gt;
+#include &lt;nlohmann/json.hpp&gt;
+
+#pragma comment(lib, "winhttp.lib")
+
+namespace fs = std::filesystem;
+using json = nlohmann::json;
+static constexpr wchar_t kHost[] = L"zocey.github.io";
+
+std::string HttpGet(const wchar_t* path) {
+    HINTERNET session = WinHttpOpen(L"zocey-auto-update/1.0",
+        WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+        WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!session) throw std::runtime_error("WinHttpOpen failed");
+
+    HINTERNET connect = WinHttpConnect(session, kHost, INTERNET_DEFAULT_HTTPS_PORT, 0);
+    if (!connect) {
+        WinHttpCloseHandle(session);
+        throw std::runtime_error("WinHttpConnect failed");
+    }
+
+    HINTERNET request = WinHttpOpenRequest(connect, L"GET", path, nullptr,
+        WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE);
+    if (!request) {
+        WinHttpCloseHandle(connect);
+        WinHttpCloseHandle(session);
+        throw std::runtime_error("WinHttpOpenRequest failed");
+    }
+
+    BOOL ok = WinHttpSendRequest(request, WINHTTP_NO_ADDITIONAL_HEADERS, 0,
+        WINHTTP_NO_REQUEST_DATA, 0, 0, 0);
+    ok = ok && WinHttpReceiveResponse(request, nullptr);
+    if (!ok) {
+        WinHttpCloseHandle(request);
+        WinHttpCloseHandle(connect);
+        WinHttpCloseHandle(session);
+        throw std::runtime_error("request failed");
+    }
+
+    DWORD status = 0, size = sizeof(status);
+    WinHttpQueryHeaders(request,
+        WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+        WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX);
+    if (status != 200) {
+        WinHttpCloseHandle(request);
+        WinHttpCloseHandle(connect);
+        WinHttpCloseHandle(session);
+        throw std::runtime_error("HTTP status was not 200");
+    }
+
+    std::string body;
+    DWORD available = 0;
+    while (WinHttpQueryDataAvailable(request, &available) && available) {
+        std::string chunk(available, '\0');
+        DWORD read = 0;
+        if (!WinHttpReadData(request, chunk.data(), available, &read)) break;
+        body.append(chunk, 0, read);
+    }
+
+    WinHttpCloseHandle(request);
+    WinHttpCloseHandle(connect);
+    WinHttpCloseHandle(session);
+    while (!body.empty() && (body.back() == '\n' || body.back() == '\r')) body.pop_back();
+    return body;
+}
+
+struct OffsetCache {
+    fs::path versionFile = "offsets.version";
+    fs::path offsetsFile = "offsets.json";
+
+    std::string ReadVersion() const {
+        std::ifstream f(versionFile);
+        if (!f) return {};
+        std::string v;
+        std::getline(f, v);
+        return v;
+    }
+
+    void WriteVersion(const std::string& v) const {
+        std::ofstream f(versionFile, std::ios::trunc);
+        f &lt;&lt; v;
+    }
+
+    void WriteOffsets(const std::string& body) const {
+        std::ofstream f(offsetsFile, std::ios::trunc | std::ios::binary);
+        f &lt;&lt; body;
+    }
+
+    json Load() const {
+        std::ifstream f(offsetsFile);
+        if (!f) throw std::runtime_error("offsets.json missing");
+        return json::parse(f);
+    }
+};
+
+json EnsureLatestOffsets() {
+    OffsetCache cache;
+    auto manifest = json::parse(HttpGet(L"/x/assets/dumps/manifest.json"));
+    std::string live = manifest["live"]["version"];
+    if (live != cache.ReadVersion() || !fs::exists(cache.offsetsFile)) {
+        cache.WriteOffsets(HttpGet(L"/x/offsets.json"));
+        cache.WriteVersion(live);
+    }
+    return cache.Load();
+}
+
+int main() {
+    try {
+        json data = EnsureLatestOffsets();
+        const auto& offsets = data["Offsets"];
+        (void)offsets;
+    } catch (const std::exception&) {
+        // load your cached offsets.json and keep going
+    }
+}</code></pre>
+    </section>
+
+    <section class="hub__group" aria-labelledby="rules">
+      <h2 class="hub__title" id="rules">the rules</h2>
+      <ul class="hub__list">
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">one check</span>
+            <span class="hub__what">Check on startup. If you poll, do not go faster than every five minutes.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">keep the cache</span>
+            <span class="hub__what">A failed download must not delete the last good files. Load the cache.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">https only</span>
+            <span class="hub__what">The site is HTTPS only. The files are public; no key.</span>
+          </div>
+        </li>
+        <li>
+          <div class="hub__row hub__row--static">
+            <span class="hub__name">pin if needed</span>
+            <span class="hub__what">A version folder freezes a build. The live files always follow the newest.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <p class="hub__raw">The live manifest is <a href="https://zocey.github.io/x/assets/dumps/manifest.json">assets/dumps/manifest.json</a>, and the offsets are <a href="https://zocey.github.io/x/offsets.json">offsets.json</a>. The pinned copies are under <code>version-&lt;id&gt;/</code>. The files here are the build the site has.</p>
+  </main>
+
+  <script src="theme.js?v=23"></script>
+  <script src="backdrop.js?v=10"></script>
+</body>
+</html>

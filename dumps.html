@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dumps · zocey</title>
+  <meta name="description" content="Everything dumped from the client: offsets, fast flags, types and structs." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="dumps · zocey" />
+  <meta property="og:description" content="Everything dumped from the client: offsets, fast flags, types and structs." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="dumps · zocey" />
+  <link rel="icon" href="assets/favicon.png?v=1" type="image/png" />
+  <link rel="stylesheet" href="offsets.css?v=9" />
+  <link rel="stylesheet" href="theme.css?v=14" />
+</head>
+<body data-kind="index" data-title="dumps">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="top">
+      <a class="back" href="index.html">← zocey</a>
+      <nav class="top__tools" aria-label="Tools">
+        <a href="dumps.html" aria-current="page">dumps</a>
+        <a href="diff.html">diff</a>
+        <a href="versions.html">versions</a>
+        <a href="auto.html">auto</a>
+      </nav>
+      <div class="top__right">
+        <nav class="top__links" aria-label="Dumps">
+          <a href="offsets.html">offsets</a>
+          <a href="fflags.html">fflags</a>
+          <a href="types.html">types</a>
+          <a href="struct.html">struct</a>
+        </nav>
+        <span class="top__meta" id="meta">loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page hub">
+    <section class="head">
+      <h1>dumps</h1>
+      <p class="lede" id="lede">Everything the dumper pulled out of the client. Search it on a page here, or take the file and grep it yourself.</p>
+      <p class="hub__stamp">
+        <span class="hub__stamp-key">build</span>
+        <span class="hub__stamp-val">version-70bb79661b974de9</span>
+        <span class="hub__stamp-key">dumper</span>
+        <span class="hub__stamp-val">2.5.1</span>
+        <span class="hub__stamp-key">dumped</span>
+        <span class="hub__stamp-val">21:25 08/12/2026</span>
+      </p>
+    </section>
+
+    <section class="hub__group" aria-labelledby="hub-offsets">
+      <h2 class="hub__title" id="hub-offsets">offsets</h2>
+      <p class="hub__note">Every value the dumper read, filed under the class it came from.</p>
+      <p class="hub__sample"><span class="hub__sample-name">AnimationTrack::Animation</span> <span class="hub__sample-eq">=</span> <span class="hub__sample-hex">0xa0</span></p>
+      <ul class="hub__list">
+        <li>
+          <a class="hub__row" href="offsets.html">
+            <span class="hub__name">offsets</span>
+            <span class="hub__what">the whole table, filtered as you type</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="offsets-hpp.html">
+            <span class="hub__name">offsets.hpp</span>
+            <span class="hub__what">the same values as a C++ header, namespaces included</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="offsets-cs.html">
+            <span class="hub__name">offsets.cs</span>
+            <span class="hub__what">the same values as a C# class</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="offsets-txt.html">
+            <span class="hub__name">offsets.txt</span>
+            <span class="hub__what">one name and one hex value per line, easy to diff</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="hub__group" aria-labelledby="hub-fflags">
+      <h2 class="hub__title" id="hub-fflags">fast flags</h2>
+      <p class="hub__note">Engine flags and what they are set to. Search by name, or by category if you only remember roughly where it lives.</p>
+      <p class="hub__sample"><span class="hub__sample-name">AudioFocusService</span> <span class="hub__sample-eq">=</span> <span class="hub__sample-hex">0x8295588</span></p>
+      <ul class="hub__list">
+        <li>
+          <a class="hub__row" href="fflags.html">
+            <span class="hub__name">fflags</span>
+            <span class="hub__what">every flag and its value, sorted by category</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="fflags-hpp.html">
+            <span class="hub__name">FFlags.hpp</span>
+            <span class="hub__what">the flags as a C++ header</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="fflags-cs.html">
+            <span class="hub__name">FFlags.cs</span>
+            <span class="hub__what">the flags as a C# class</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="fflags-txt.html">
+            <span class="hub__name">FFlags.txt</span>
+            <span class="hub__what">the flags as plain text</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="hub__group" aria-labelledby="hub-types">
+      <h2 class="hub__title" id="hub-types">types and structs</h2>
+      <p class="hub__note">The types the dumper found in the binary, with their fields in the order they sit in memory.</p>
+      <p class="hub__sample"><span class="hub__sample-name">AnimationTrack.Looped</span> <span class="hub__sample-eq">=</span> <span class="hub__sample-hex">0xcc</span></p>
+      <ul class="hub__list">
+        <li>
+          <a class="hub__row" href="types.html">
+            <span class="hub__name">types</span>
+            <span class="hub__what">each type and the fields it holds</span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__row" href="struct.html">
+            <span class="hub__name">Struct.hpp</span>
+            <span class="hub__what">the layouts as the dumper wrote them</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="hub__group" aria-labelledby="hub-tools">
+      <h2 class="hub__title" id="hub-tools">tools</h2>
+      <p class="hub__note">For when you have two dumps and want to know what moved between them.</p>
+      <ul class="hub__list">
+        <li>
+          <a class="hub__row" href="diff.html">
+            <span class="hub__name">diff</span>
+            <span class="hub__what">two dumps in, the values that moved between them, without leaving the tab</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <p class="hub__raw">the raw json is here too, if you would rather parse it yourself: <a href="offsets.json" target="_blank" rel="noopener">offsets.json</a>, <a href="FFlags.json" target="_blank" rel="noopener">FFlags.json</a>, <a href="Types.json" target="_blank" rel="noopener">Types.json</a></p>
+  </main>
+
+  <script src="theme.js?v=23"></script>
+  <script src="backdrop.js?v=10"></script>
+  <script>
+    /* the count is read off the page itself, so it cannot drift from the list */
+    const meta = document.getElementById('meta');
+    const pages = document.querySelectorAll('a.hub__row').length;
+
+    /* build, how many pages, and when it was taken: the same three slots the
+       dump pages fill */
+    const stamp = (build) => {
+      meta.textContent = build
+        ? [build.version, pages + ' pages', 'dumped ' + build.dumped].join(' · ')
+        : pages + ' pages';
+      meta.title = meta.textContent;
+    };
+    stamp(null);
+
+    /* the stamp comes from the manifest, which is the one place a build is
+       described. Older builds have their own page now, so nothing is listed here */
+    fetch('assets/dumps/manifest.json')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((manifest) => {
+        if (manifest && manifest.live) stamp(manifest.live);
+      })
+      .catch(() => { /* the pages above still work without it */ });
+  </script>
+</body>
+</html>
